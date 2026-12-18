@@ -1,10 +1,13 @@
 import java.util.Scanner;
 
 public class Task6 {
+    static int calls = 0;
     static int moves = 0;
     static int disk3Moves = 0;
 
     static void hanoi(int n, char from, char to, char temp) {
+        calls++;
+
         if (n == 0) {
             return;
         }
@@ -38,5 +41,7 @@ public class Task6 {
         if (n >= 3) {
             System.out.println("Disk 3 moves: " + disk3Moves);
         }
+
+        System.out.println("Calls: " + calls);
     }
 }

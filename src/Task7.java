@@ -11,9 +11,12 @@ public class Task7 {
             return;
         }
 
-        for (int i = start; i <= n - k + 1; i++) {
-            subsets(n, k - 1, i + 1, result + i + " ");
+        if (start > n - k + 1) {
+            return;
         }
+
+        subsets(n, k - 1, start + 1, result + start + " ");
+        subsets(n, k, start + 1, result);
     }
 
     public static void main(String[] args) {
@@ -28,6 +31,7 @@ public class Task7 {
         }
 
         subsets(n, k, 1, "");
+
         System.out.println("Calls: " + calls);
     }
 }
